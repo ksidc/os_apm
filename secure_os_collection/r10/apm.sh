@@ -53,7 +53,7 @@ EOF
     ########################################
     # MariaDB 설치 및 설정
     ########################################
-    curl -LsS https://downloads.mariadb.com/MariaDB/mariadb_repo_setup |         sudo bash -s -- --mariadb-server-version=10.6
+    curl -LsS https://downloads.mariadb.com/MariaDB/mariadb_repo_setup |         sudo bash -s -- --mariadb-server-version=10.11
     dnf module disable mariadb:10.3 -y
     dnf clean all
     dnf -y install mariadb-server mariadb
@@ -81,14 +81,13 @@ EOF
     mysqladmin -u root password "$RootPassword"
 
     ########################################
-    # PHP 8.1 설치 및 설정
+    # PHP 8.5 설치 및 설정
     ########################################
     dnf install -y https://rpms.remirepo.net/enterprise/remi-release-10.rpm
     dnf module disable php:remi-7.* -y
-    dnf module enable php:remi-8.1 -y
+    dnf module enable php:remi-8.5 -y
     dnf install -y php php-bcmath php-bz2 php-cgi php-cli php-curl php-dba php-enchant php-fpm php-gd php-gmp php-intl php-json php-ldap php-mbstring php-mysqlnd php-odbc php-opcache php-pgsql php-readline php-snmp php-soap php-sqlite3 php-tidy php-xml php-xsl php-zip
 
-    echo "<?php phpinfo(); ?>" > /home/iteasy/info.php
 
     sed -i 's/listen.acl_users = apache,nginx/;listen.acl_users = apache,nginx/g' /etc/php-fpm.d/www.conf
     sed -i 's/;listen.owner = nobody/listen.owner = nobody/g' /etc/php-fpm.d/www.conf
